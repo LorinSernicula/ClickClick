@@ -368,7 +368,7 @@ h1, h2, h3, h4 {
     transform: rotate(12deg);
 }
 
-/* ---------- Menu (drinks / food) ---------- */
+/* ---------- Menu (drinks / food) ---------- 
 #menu-grid {
     display: flex;
     gap: 3vw;
@@ -429,7 +429,7 @@ h1, h2, h3, h4 {
     font-size: 1.5rem;
 }
 
-/* ---------- Menu page (dedicated MENU layout) ---------- */
+---------- Menu page (dedicated MENU layout) ---------- 
 .menu-page-title {
     text-align: center;
     background-color: var(--maroon-dark);
@@ -515,7 +515,7 @@ h1, h2, h3, h4 {
     gap: 0.7em;
     font-size: 1.6rem;
 }
-
+*/
 .cream-section {
     background-image: linear-gradient(rgba(106, 13, 32, 0.55), rgba(106, 13, 32, 0.55)),
                        url('images/vinyl bg.png');
