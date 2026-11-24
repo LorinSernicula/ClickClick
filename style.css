@@ -1569,11 +1569,10 @@ body {
     font-weight: 400;
     font-size: 7vw;
     font-style: italic;
-    line-height: 0.82;
     color: #891717;
     text-transform: capitalize; /* makes it all uppercase */
     padding: 0 36px;
-    -webkit-text-stroke: 1px #F6F4E8;
+    -webkit-text-stroke: 0.01em #F6F4E8;
     }
 }
 
@@ -1588,24 +1587,24 @@ body {
 
 .tagline { /*> h1 targets every h1 elements under bestsellers*/
     font-family: 'Caprasimo', serif;
-    font-size: 2vw;
-    font-weight: light;
+    font-size: 3vw;
     letter-spacing: .1em;
     color: #DD8C29;
     text-align: center;
-    margin-top: 2%;
+    margin-top: 6%;
     margin-bottom: 3%;
 }
 
 .title-row {
     position: relative;
+    z-index: 2;
     width: fit-content;
     margin: 0 auto;
 }
 
 .title-row > h1 {
     font-family: 'Caprasimo', serif;
-    font-size: 15vw;
+    font-size: 18vw;
     font-weight: 400;
     line-height: 0.85;
     color: #891717;
@@ -1619,9 +1618,9 @@ body {
 
 .logo {
     position: absolute;
-    top: -3vw;                 /* move up/down */
-    left: 20vw;               /* move left/right, just past the end of "Best" */
-    height: 22vw;              /* change this freely, the text won't move */
+    top: -5vw;                 /* move up/down */
+    left: 38vw;               /* move left/right, just past the end of "Best" */
+    height: 23vw;              /* change this freely, the text won't move */
     width: auto;
     filter: brightness(80%);
 }
@@ -1630,8 +1629,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: -3vw;
-    padding-bottom: 2vw;
+    margin-top: 8vw;
+    margin-bottom: -10vw;
+    padding-bottom: 1vw;
+    position: relative;
 }
 
 .foodmeals img {
@@ -1643,19 +1644,228 @@ body {
 }
 
 .foodmeals .sisig {
-    width: 50vw;
+    width: 60vw;
     position: relative;
-    z-index: 2;
+    z-index: 1;
+    top: -5vw;
 }
 
 .foodmeals .adobo {
-    width: 50vw;
+    width: 60vw;
     position: relative;
-    z-index: 1;
+    z-index: 3;
+    margin-left: -24vw;
+    margin-right: -8vw;
+    top: -20vw;
 }
 
 .foodmeals .ramen {
-    width: 50vw;
+    width: 60vw;
     position: relative;
-    z-index: 1;
+    z-index: 3;
+    margin-right: -24vw;
+    margin-left: -8vw;  
+    top: -22vw;
+}
+
+.foodoptions {
+    background: #5a0817;                 /* deep maroon */
+    padding: 4vw 0 5vw;
+}
+
+.foodoptions-title {
+    font-family: 'Exo', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.4rem, 3vw, 2.6rem);
+    color: #DD8C29;
+    text-align: center;
+    margin: 0 0 3vw;
+}
+
+.foodoptions-title strong {
+    font-weight: 800;
+}
+
+/* the scrolling row */
+.foodoptions-track {
+    --visible: 2.3;                 /* how many cards fit on screen */
+    --gap: 3vw;
+    --side: 6vw;                    /* left padding of the row */
+    display: flex;
+    gap: 3vw;
+    padding: 4vw 6vw 1vw;                /* top padding leaves room for photos that poke out of the cards */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 6vw;
+    scrollbar-width: none;               /* hide scrollbar (Firefox) */
+}
+
+.foodoptions-track::-webkit-scrollbar {
+    display: none;                       /* hide scrollbar (Chrome/Safari) */
+}
+
+/* the card */
+.foodoptions .option {
+    flex: 0 0 auto;
+    /* space left after the side padding and the gaps, split by the card count */
+    width: calc((100vw - var(--side) - (var(--visible) - 0.3) * var(--gap)) / var(--visible));
+    padding: 4%;
+    background: #f7f3e6;
+    border-radius: 1.2em;
+    text-decoration: none;
+    scroll-snap-align: start;
+}
+
+.foodoptions .option:hover {
+    transform: translateY(-6px);
+}
+
+/* orange strip with the photo anchored to its bottom */
+.option-media {
+    position: relative;
+    background: #DD8C29;
+    aspect-ratio: 2 / 1;
+}
+
+.option-media img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 130%;                        /* taller than the strip so it pokes out the top */
+    width: auto;
+    max-width: none;                     /* overrides your global img max-width */
+}
+
+.option-label {
+    display: block;
+    margin: 1em 0 0.4em;
+    font-family: 'Exo', sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 3vw, 2.6rem);
+    color: #1a1a1a;
+    text-align: center;
+}
+
+.foodoptions-track::after {
+    content: "";
+    flex: 0 0 var(--side);   /* empty space at the end of the row */
+}
+
+html { scroll-behavior: smooth; }
+
+.menu-page {
+    --scale: 1.6;                          /* one number resizes the whole page */
+    font-size: calc(1rem * var(--scale));
+    background: #f5f0e4;
+    padding: 4vw 4vw 20vw;
+}
+
+/* ---------- sections + the focus effect ---------- */
+.menu-section {
+    margin-bottom: 10vw;
+    scroll-margin-top: 90px;
+    transition: opacity 0.4s ease;
+}
+
+.menu-page.focus-mode .menu-section:not(.active) {
+    opacity: 0.3;
+}
+
+.menu-section h2 {
+    font-family: 'Caprasimo', serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: #5a0817;
+    margin: 0 0 1.2rem;
+}
+
+/* ---------- card grid ---------- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+}
+
+.food-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 1 / 1;
+    background: #f7f3e6;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.badge {
+    align-self: flex-start;
+    background: #DD8C29;
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.15em 0.8em;
+    font-family: 'Exo', sans-serif;
+    font-size: 0.7em;
+    font-weight: 600;
+}
+
+.food-info {
+    margin-top: auto;                      /* keeps name/price at the bottom even without a badge */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.4em;
+}
+
+.food-info h3 {
+    margin: 0;
+    font-family: 'Exo', sans-serif;
+    font-weight: 700;
+    font-size: 1.05em;
+    line-height: 1.15;
+}
+
+.price {
+    margin: 0;
+    font-family: 'Exo', sans-serif;
+    font-size: 0.95em;
+    color: #891717;
+}
+
+.add-btn {
+    width: 2.2em;
+    height: 2.2em;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #a31f1f;
+    color: #fff;
+    font-size: 1.1em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* ---------- floating basket button ---------- */
+.basket-btn {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: #a31f1f;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Exo', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);   /* was 1.2rem */
+    padding: 0.8em 2.2em;
+    border-radius: 0.6em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;                     /* keeps it on one line */
+}
+
+@media (min-width: 800px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }   /* 2 per row keeps cards big; use 3 for smaller */
 }
