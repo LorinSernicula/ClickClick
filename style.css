@@ -153,67 +153,6 @@ h1, h2, h3, h4 {
   padding: 1.2em 3%;
 }
 
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.8em;
-}
-
-.nav-item {
-  color: var(--cream);
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.nav-item--wide {
-  text-align: center;
-}
-
-.sidenav {
-  height: 100%;
-  width: 0;
-  position: fixed;
-  z-index: 9999;
-  top: 0;
-  right: 0; /* Anchor to the right side */
-  background-color: var(--maroon-dark, #111);
-  overflow-x: hidden;
-  padding-top: 60px;
-  transition: 0.5s;
-}
-
-/* Hamburger icon positioning & styling */
-.hamburger {
-  font-size: 32px;
-  color: var(--cream-light, #ffffff);
-  cursor: pointer;
-  margin-left: 10px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  transition: transform 0.2s ease, color 0.2s ease;
-  user-select: none;
-}
-
-.hamburger:hover {
-  color: var(--cream, #f2e6d3);
-  transform: scale(1.1);
-}
-.contact-btn {
-    background-color: var(--cream-light);
-    color: var(--maroon);
-    text-decoration: none;
-    padding: 1em 2.5em;
-    border-radius: 999px;
-    font-size: 1.15rem;
-    font-weight: bold;
-}
-
 .tilt-btn {
     display: inline-block;
     transform: rotate(-3deg);
@@ -744,53 +683,6 @@ body {
   width: 100%;
   background-color: var(--cream);
   overflow: hidden;
-}
-
-.header {
-  background-color: var(--maroon);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 40px;
-}
-
-.logo-box {
-  background-color: var(--cream);
-  border-radius: 10px;
-  padding: 6px 14px;
-}
-
-.logo-img {
-  height: 50px;
-  display: block;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-
-.nav-item {
-  color: var(--cream);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.nav-item--wide {
-  max-width: 80px;
-  text-align: center;
-}
-
-.contact-btn {
-  background-color: var(--cream);
-  color: var(--maroon) !important;
-  padding: 8px 18px;
-  border-radius: 20px;
-  font-weight: 700;
 }
 
 .hero {
@@ -1868,4 +1760,82 @@ html { scroll-behavior: smooth; }
 
 @media (min-width: 800px) {
     .menu-grid { grid-template-columns: repeat(2, 1fr); }   /* 2 per row keeps cards big; use 3 for smaller */
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    padding: 15px 40px;
+    background-color: #6b1420;
+}
+
+.header .logo-box {
+    flex-shrink: 0;
+    background-color: #f3efe3;
+    border-radius: 10px;
+    padding: 6px 14px;
+}
+
+.header .logo-img {
+    height: 50px;
+    width: auto;          /* cancels the hero logo's width: 95% */
+    max-width: none;
+    margin: 0;
+    display: block;
+}
+
+.header .nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header .nav-item {
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #f3efe3;
+}
+
+.header .nav-item--wide {
+    white-space: normal;
+    max-width: 90px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.header .contact-btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    background-color: #f3efe3;
+    color: #6b1420 !important;
+}
+
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .header .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+.nav-item {
+    white-space: nowrap;
+}
+
+.nav-item--wide {
+    white-space: normal;
+    max-width: 95px;
+    line-height: 1.2;
+    text-align: center;
 }
