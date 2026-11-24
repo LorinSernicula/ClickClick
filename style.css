@@ -693,7 +693,7 @@ body {
       rgba(255, 150, 60, 0.15) 45%,
       rgba(10, 5, 3, 0.35) 60%,
       rgba(10, 5, 3, 0.8) 100%),
-    url('about_us_1.jpg');
+    url('images/about_us_1.jpg');
   background-size: cover;
   background-position: center 70%;
   padding: 110px 20px;
@@ -942,7 +942,7 @@ body {
             rgba(255, 150, 60, 0.15) 45%,
             rgba(10, 5, 3, 0.35) 60%,
             rgba(10, 5, 3, 0.8) 100%),
-        url('contact-us-1.png');
+        url('images/contact-us-1.png');
     background-size: cover;
     background-position: center 90%;
     padding: 110px 20px;
@@ -1838,4 +1838,11 @@ html { scroll-behavior: smooth; }
     max-width: 95px;
     line-height: 1.2;
     text-align: center;
+}
+
+.hero-content .logo-img {
+    width: 95%;
+    max-width: 1300px;
+    height: auto;          
+    margin: 0 auto;
 }
