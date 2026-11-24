@@ -938,15 +938,21 @@ body {
     background-image:
         linear-gradient(
             to bottom,
-            rgba(10, 5, 3, 0.75) 0%,
-            rgba(255, 150, 60, 0.15) 45%,
+            rgba(10, 5, 3, 0.60) 0%,
+            rgba(255, 150, 60, 0.10) 45%,
             rgba(10, 5, 3, 0.35) 60%,
             rgba(10, 5, 3, 0.8) 100%),
-        url('images/contact-us-1.png');
+        url('images/contact-us-1.png '),
+            rgba(10, 5, 3, 0.70) 100%,
+        url('Images/contact-us-1.png');
+
     background-size: cover;
-    background-position: center 90%;
+    background-position: center 80%;
+    background-repeat: no-repeat;
+
     padding: 110px 20px;
     text-align: center;
+    min-height: 280px;
 }
 
 .hero-overlay {
@@ -973,10 +979,13 @@ body {
     background-image:
         linear-gradient(
             rgba(107, 20, 32, 0.55),
-            rgba(107, 20, 32, 0.55)),
-        url('contact-us-2.png');
+            rgba(107, 20, 32, 0.55)
+        ),
+        url('Images/contact-us-2.png');
+
     background-repeat: repeat;
     background-size: auto, 400px auto;
+    background-position: center;
     padding: 20px;
 }
 
