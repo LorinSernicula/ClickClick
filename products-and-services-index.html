@@ -9,8 +9,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Exo:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+        <header class="header">
+            <div class="logo-box">
+                <img src="images/logo.png" alt="Click Click Photobooth Cafe logo" class="logo-img">
+            </div>
+            <nav class="nav">
+                <a href="main.html" class="nav-item">Home</a>
+                <a href="products-and-services-index.html" class="nav-item nav-item--wide">Products & Services</a>
+                <a href="about-us-index.html" class="nav-item">About Us</a>
+                <a href="contact-us-index.html" class="nav-item contact-btn tilt-btn">Contact Us</a>
+            </nav>
+        </header>
+
 <div class="products-services-title">
     <h1>Products & Services</h1>
 </div>
@@ -32,18 +43,27 @@
         <img class="sisig" src="images/Sisig.png" alt="sisig">
         <img class="ramen" src="images/ramen.png" alt="ramen">
     </div>
-</div>   <!-- this closing tag was missing -->
+</div>  
  
+<!-- strong is used to indicate that text has strong importance-->
 <section class="foodoptions">
     <h2 class="foodoptions-title">Cravings solved in just a <strong>click</strong>...</h2>
 
     <div class="foodoptions-track">
+        <a href="expanded-food-options.html#pasta-and-noodles" class="option">
+            <div class="option-media">
+                <img src="images/bowl-meals.png" alt="Pasta and Noodles">
+            </div>
+            <span class="option-label">Pasta and Noodles</span>
+        </a>
+    
         <a href="expanded-food-options.html#bowl-meals" class="option">
             <div class="option-media">
                 <img src="images/bowl-meals.png" alt="Bowl Meals">
             </div>
             <span class="option-label">Bowl Meals</span>
         </a>
+       
 
         <a href="expanded-food-options.html#coffee" class="option">
             <div class="option-media">
@@ -52,11 +72,25 @@
             <span class="option-label">Coffee</span>
         </a>
 
-        <a href="expanded-food-options.html#non-coffee" class="option">
+        <a href="expanded-food-options.html#coffee" class="option">
             <div class="option-media">
-                <img src="images/non-coffee.png" alt="Non-Coffee">
+                <img src="images/coffee.png" alt="Non-Coffee">
             </div>
             <span class="option-label">Non-Coffee</span>
+        </a>
+    
+        <a href="expanded-food-options.html#coffee" class="option">
+            <div class="option-media">
+                <img src="images/coffee.png" alt="ClickSignatures">
+            </div>
+            <span class="option-label">Click Signatures</span>
+        </a>
+
+        <a href="expanded-food-options.html#pastries" class="option">
+            <div class="option-media">
+                <img src="images/pastries.png" alt="Pastries">
+            </div>
+            <span class="option-label">Classic Coffees</span>
         </a>
 
         <a href="expanded-food-options.html#pastries" class="option">
@@ -64,7 +98,8 @@
                 <img src="images/pastries.png" alt="Pastries">
             </div>
             <span class="option-label">Pastries</span>
-        </a>
+        </a>        
+
     </div>
 </section>
 </body>

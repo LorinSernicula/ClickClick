@@ -1570,7 +1570,7 @@ body {
 }
 
 .foodoptions {
-    background: #5a0817;                 /* deep maroon */
+    background: #580819;                 /* deep maroon */
     padding: 4vw 0 5vw;
 }
 
@@ -1610,9 +1610,16 @@ body {
 .foodoptions .option {
     flex: 0 0 auto;
     /* space left after the side padding and the gaps, split by the card count */
+    /* • 100vw (Total Viewport Width): Starts with 100% of the browser window's width.
+• - var(--side) (Container Padding): Subtracts the outer left and right margins/padding of the carousel container so the cards don't touch the edges of the screen.
+• - (var(--visible) - 0.3) * var(--gap) (Total Gap Space): Subtracts the spacing (--gap) between the visible cards.
+	• Why - 0.3? Usually, if you show N items, there are N - 1 gaps between them. Here, the layout is designed to show var(--visible) full items plus 30% (0.3) of an extra item peeking in from the edge. Because of that extra peeking card, there are slightly more gaps to account for (e.g., if --visible is 3, you have 3 full gaps instead of 2: 3 - 0.3 = 2.7 gaps accounted for, or it's a fine-tuned visual tweak to make the peek align nicely).
+• / var(--visible) (Divide by Visible Count): Takes the remaining available width and divides it by the number of full cards you want on screen at once.
+*/
     width: calc((100vw - var(--side) - (var(--visible) - 0.3) * var(--gap)) / var(--visible));
+    height: calc((100vw - var(--side) - (var(--visible) - 0.3) * var(--gap)) / var(--visible));
     padding: 4%;
-    background: #f7f3e6;
+    background: #F6F4E8;
     border-radius: 1.2em;
     text-decoration: none;
     scroll-snap-align: start;
@@ -1671,6 +1678,7 @@ html { scroll-behavior: smooth; }
     transition: opacity 0.4s ease;
 }
 
+/* when the URL points at a section, dim every OTHER section */
 .menu-page.focus-mode .menu-section:not(.active) {
     opacity: 0.3;
 }
@@ -1684,32 +1692,77 @@ html { scroll-behavior: smooth; }
 }
 
 /* ---------- card grid ---------- */
+
 .menu-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.2rem;
+    --visible: 2.3;                 /* how many cards fit on screen */
+    --gap: 3vw;
+    --side: 6vw;                    /* left padding of the row */
+    display: flex;
+    gap: 3vw;
+    padding: 4vw 6vw 1vw;                /* top padding leaves room for photos that poke out of the cards */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 6vw;
+    scrollbar-width: none;               /* hide scrollbar (Firefox) */
+}
+
+.menu-grid::-webkit-scrollbar {
+    display: none;                       /* hide scrollbar (Chrome/Safari) */
 }
 
 .food-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    aspect-ratio: 1 / 1;
+    flex: 0 0 auto;
     background: #f7f3e6;
-    border-radius: 1em;
-    padding: 1em;
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    width: calc((100vw - var(--side) - (var(--visible) - 0.3) * var(--gap)) / var(--visible));
+    height: calc((100vw - var(--side) - (var(--visible) - 0.3) * var(--gap)) / var(--visible));
+    padding: 4%;
+    border-radius: 1.2em;
+    text-decoration: none;
+    scroll-snap-align: start;
+}
+
+.food-img {
+    position: relative;
+    background: #c96b22;
+    aspect-ratio: 4 / 3;
+    border-radius: 0.5rem 0.5rem 1.6rem 1.6rem;
+    overflow: hidden;
+}
+
+.food-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6%;
 }
 
 .badge {
+    display: inline-flex;
     align-self: flex-start;
-    background: #DD8C29;
-    color: #fff;
+    background: #f9f9f9;
+    color: #000000;
     border-radius: 999px;
+    border: 2px solid #4d0e17;
     padding: 0.15em 0.8em;
+    margin: 0.5vw;
+    height: 2vw;
+    width: 10vw;
     font-family: 'Exo', sans-serif;
-    font-size: 0.7em;
+    font-size: clam(1rem, 1.5vw, 1.25rem);
     font-weight: 600;
+
+}
+
+.star-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  display: block;
+  fill: #f59e0b; /* Star color */
 }
 
 .food-info {
@@ -1741,6 +1794,7 @@ html { scroll-behavior: smooth; }
     flex-shrink: 0;
     border: none;
     border-radius: 50%;
+    margin-top: 1vw;
     background: #a31f1f;
     color: #fff;
     font-size: 1.1em;
