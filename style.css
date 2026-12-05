@@ -279,37 +279,77 @@ h1, h2, h3, h4 {
     overflow: hidden;
     border-radius: 12px;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
-    position: relative; /* this is so z-index works and cubic-bezier defines a custom speed curve that controls how fast or slow an animation progresses*/ 
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+}
+
+.vinyl-card  {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--maroon-dark);
+    box-shadow: 0 20PX 45px rgba(0, 0, 0, 0.4);
+       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
     filter 0.35 ease, 
     box-shadow 0.35 ease; 
 }
 
-.vinyl img {
+.vinyl-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.vinyl:hover {
+
+.vinyl-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2.5em 0.9em 0.8em;
+    text-align: left;
+    color: var(--cream-light);
+    background: linear-gradient(to top, rgba(10, 5, 3, 0.92), rgba (10, 5, 3, 0));
+    transition:  transform 0.35s ease 0.1s, opacity 0.35s ease 0.1s;
+}
+
+.vinyl-info h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.vinyl-info p {
+    margin: 0;
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+/* media used when certain conditions are reached then the inside
+bracket features will take place */
+
+@media(hover: hover) and (min-width: 601px) {
+
+    .vinyl:hover {
     z-index: 5;
     transform:scale(1.52);
     box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
-}
+    }
 
-.vinyl:nth-child(3n + 1):hover {
-    transform: translateX(6%) scale (1.22);
-}
+    .vinyl:nth-child(3n + 1):hover {
+        transform: translateX(6%) scale (1.22);
+    }
 
-.vinyl:nth-child(3n):hover {
-    transform: translateX(-6%) scale (1.22);
-}
+    .vinyl:nth-child(3n):hover {
+        transform: translateX(-6%) scale (1.22);
+    }
 
-.vintyl-grid:has(.vinyl:hover) .vinyl:not(:hover) { 
-    /*targets all vinyl elemenets that are not hovering*/
-    filter: brightness(35%);
-    transform: scale(0.97);
-}
+    .vintyl-grid:has(.vinyl:hover) .vinyl:not(:hover) { 
+        /*targets all vinyl elemenets that are not hovering*/
+        filter: brightness(35%);
+        transform: scale(0.97);
+    }
 
+}
 
 footer {
     background-color: var(--cream-light);
