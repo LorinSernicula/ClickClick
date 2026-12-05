@@ -1639,6 +1639,11 @@ html { scroll-behavior: smooth; }
     .menu-grid { grid-template-columns: repeat(2, 1fr); }   /* 2 per row keeps cards big; use 3 for smaller */
 }
 
+#contact_expanded {
+    background-color: #6b1420;
+    color: #f3efe3;
+}
+
 .header {
     display: flex;
     justify-content: space-between;
