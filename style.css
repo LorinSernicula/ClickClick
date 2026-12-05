@@ -273,25 +273,24 @@ h1, h2, h3, h4 {
     margin: 0 auto;
 }
 
+/* the grid cell: never moves, so hover stays stable */
 .vinyl {
     aspect-ratio: 1;
-    background-color: var(--maroon-dark);
-    overflow: hidden;
-    border-radius: 12px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 1;
 }
 
-.vinyl-card  {
+/* the card that actually moves */
+.vinyl-card {
     position: relative;
     width: 100%;
     height: 100%;
-    overflow: hidden;
     border-radius: 12px;
     background-color: var(--maroon-dark);
-    box-shadow: 0 20PX 45px rgba(0, 0, 0, 0.4);
-       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
-    filter 0.35 ease, 
-    box-shadow 0.35 ease; 
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.35s ease,
+                box-shadow 0.35s ease;
 }
 
 .vinyl-card img {
@@ -300,56 +299,76 @@ h1, h2, h3, h4 {
     object-fit: cover;
 }
 
+/* album details, along the bottom of the card */
 .vinyl-info {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
     padding: 2.5em 0.9em 0.8em;
     text-align: left;
     color: var(--cream-light);
-    background: linear-gradient(to top, rgba(10, 5, 3, 0.92), rgba (10, 5, 3, 0));
-    transition:  transform 0.35s ease 0.1s, opacity 0.35s ease 0.1s;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    top: 100%;
+    margin-top: 1vw;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
 }
 
 .vinyl-info h3 {
-    margin: 0 0 0.2rem;
-    font-size: 1rem;
+    margin: 0 0 0.2em;
+    font-size: 0.9rem;
     line-height: 1.2;
 }
 
 .vinyl-info p {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: 0.6rem;
+    line-height: 1.35;
     opacity: 0.85;
 }
+    /* how far each cell sits from the center of the 3 x 2 grid */
+    .vinyl:nth-child(3n + 1) { --x: calc(100% + 3vw); }    /* left column  */
+    .vinyl:nth-child(3n + 2) { --x: 0px; }                 /* middle column */
+    .vinyl:nth-child(3n)     { --x: calc(-100% - 3vw); }   /* right column */
+    .vinyl:nth-child(-n + 3) { --y: calc(50% + 1.5vw); }   /* top row */
+    .vinyl:nth-child(n + 4)  { --y: calc(-50% - 1.5vw); }  /* bottom row */
+    
+    .vinyl-info {
+        transform: translateY(100%);
+        opacity: 0;
 
-/* media used when certain conditions are reached then the inside
-bracket features will take place */
-
-@media(hover: hover) and (min-width: 601px) {
+    }
 
     .vinyl:hover {
-    z-index: 5;
-    transform:scale(1.52);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+        z-index: 5;
     }
 
-    .vinyl:nth-child(3n + 1):hover {
-        transform: translateX(6%) scale (1.22);
+    .vinyl:hover .vinyl-card {
+        transform: translate(var(--x), var(--y)) scale(1.6);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
     }
 
-    .vinyl:nth-child(3n):hover {
-        transform: translateX(-6%) scale (1.22);
+    .vinyl:hover .vinyl-info {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
     }
 
-    .vintyl-grid:has(.vinyl:hover) .vinyl:not(:hover) { 
-        /*targets all vinyl elemenets that are not hovering*/
-        filter: brightness(35%);
-        transform: scale(0.97);
+    /* dim every other record */
+    #vinyl-grid:has(.vinyl:hover) .vinyl:not(:hover) .vinyl-card {
+        filter: brightness(30%);
     }
 
-}
+    .cream-section:hover{
+       background-image: 
+        linear-gradient(
+        to top, rgba(10, 5, 3, 0.92), rgba(10, 5, 3, 0),
+        url('images/vinyl bg.png')
+        );
+        transition: transform 0.35s ease 0.1s, opacity 0.35s ease 0.1s;
+    }
+
 
 footer {
     background-color: var(--cream-light);
