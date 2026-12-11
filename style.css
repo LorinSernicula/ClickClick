@@ -197,7 +197,9 @@ h1, h2, h3, h4 {
 }
 
 #services-grid {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 1rem;
     gap: 3vw; 
     margin: 0 auto 2.5em;
     width: 94%; 
@@ -309,26 +311,44 @@ h1, h2, h3, h4 {
     position: absolute;
     left: 50%;
     top: 100%;
-    width: 160%;                 /* same width as the enlarged card */
-    transform: translateX(-50%);
-    padding: 0.7em 0 0;
+    width: 160%;                     /* same width as the enlarged card */
+    transform: translateX(-50%);     /* stays centered, nothing overrides it now */
+    padding: 1vw 1vw 0;
     text-align: center;
     color: var(--cream-light);
-    white-space: normal;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.3s ease 0.15s;
 }
-.vinyl-info h3 { margin: 0 0 0.2em; font-size: 1.1rem; line-height: 1.2; }
-.vinyl-info p  { margin: 0; font-size: 0.8rem; line-height: 1.4; opacity: 0.9; }
 
+.vinyl-info h3 {
+    margin: 0 0 0.3vw;
+    font-size: max(12px, 1.7vw);     /* scales with the window */
+    line-height: 1.15;
+}
+
+.vinyl-info p {
+    margin: 0;
+    font-size: max(9px, 0.95vw);
+    line-height: 1.4;
+    opacity: 0.9;
+    display: -webkit-box;            /* cuts long descriptions at 4 lines */
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 @media (hover: hover) and (min-width: 601px) {
     .vinyl:hover .vinyl-info {
         opacity: 1;
         visibility: visible;
-        left: calc(50% + var(--x));              /* follow the card to the center */
-        top: calc(50% + var(--y) + 80%);         /* its bottom edge: center + half the 1.6x card */
+        left: calc(50% + var(--x));         /* follows the card to the center */
+        top: calc(50% + var(--y) + 80%);    /* just under the enlarged card */
+    }
+
+    .cream-section {
+        padding-bottom: 24vw;               /* room for the text so the footer doesn't cover it */
     }
 }
     /* how far each cell sits from the center of the 3 x 2 grid */
@@ -338,12 +358,6 @@ h1, h2, h3, h4 {
     .vinyl:nth-child(-n + 3) { --y: calc(50% + 1.5vw); }   /* top row */
     .vinyl:nth-child(n + 4)  { --y: calc(-50% - 1.5vw); }  /* bottom row */
     
-    .vinyl-info {
-        transform: translateY(100%);
-        opacity: 0;
-
-    }
-
     .vinyl:hover {
         z-index: 5;
     }
@@ -352,27 +366,10 @@ h1, h2, h3, h4 {
         transform: translate(var(--x), var(--y)) scale(1.6);
         box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
     }
-
-    .vinyl:hover .vinyl-info {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
-    }
-
     /* dim every other record */
     #vinyl-grid:has(.vinyl:hover) .vinyl:not(:hover) .vinyl-card {
         filter: brightness(30%);
     }
-
-    .cream-section:hover{
-       background-image: 
-        linear-gradient(
-        to top, rgba(10, 5, 3, 0.92), rgba(10, 5, 3, 0),
-        url('Images/vinyl bg.png')
-        );
-        transition: transform 0.35s ease 0.1s, opacity 0.35s ease 0.1s;
-    }
-
 
 footer {
     background-color: var(--cream-light);
@@ -1473,6 +1470,7 @@ body {
     --gap: 3vw;
     --side: 6vw;                    /* left padding of the row */
     display: flex;
+    align-items: stretch;
     gap: 3vw;
     padding: 4vw 6vw 1vw;                /* top padding leaves room for photos that poke out of the cards */
     overflow-x: auto;
@@ -1495,6 +1493,8 @@ body {
 	• Why - 0.3? Usually, if you show N items, there are N - 1 gaps between them. Here, the layout is designed to show var(--visible) full items plus 30% (0.3) of an extra item peeking in from the edge. Because of that extra peeking card, there are slightly more gaps to account for (e.g., if --visible is 3, you have 3 full gaps instead of 2: 3 - 0.3 = 2.7 gaps accounted for, or it's a fine-tuned visual tweak to make the peek align nicely).
 • / var(--visible) (Divide by Visible Count): Takes the remaining available width and divides it by the number of full cards you want on screen at once.
 */
+    display: flex;
+    flex-direction: column;
     width: calc((100vw - var(--side) - (var(--visible) - 0.3) * var(--gap)) / var(--visible));
     height: calc((100vw - var(--side) - (var(--visible) - 0.3) * var(--gap)) / var(--visible));
     padding: 4%;
@@ -1512,26 +1512,38 @@ body {
 .option-media {
     position: relative;
     background: #DD8C29;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    margin-top: 6%;
+    clip-path: inset(-100% 0 0 0);  /* clips bottom, left, and right to the orange box; lets the top poke out */
 }
 
 .option-media img {
     position: absolute;
-    bottom: 0;
     left: 50%;
-    transform: translateX(-50%);
-    height: 130%;                        /* taller than the strip so it pokes out the top */
-    width: auto;
-    max-width: none;                     /* overrides your global img max-width */
+    top: 72%;                       /* shifts the cup/bowl slightly down so the bottom gets cleanly clipped */
+    transform: translate(-50%, -50%);
+    width: 115%;
+    height: 205%;
+    max-width: none;
+    object-fit: contain;
+}
+
+img[alt="Pastries"] {
+    padding-left: 12%;
 }
 
 .option-label {
-    display: block;
-    margin: 1em 0 0.4em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    margin-top: 12%;               /* clears the bottom overhang of the food image */
     font-family: 'Exo', sans-serif;
     font-style: italic;
-    font-weight: 400;
-    font-size: clamp(1.4rem, 3vw, 2.6rem);
+    font-weight: 500;
+    font-size: clamp(1.3rem, 2.6vw, 2.4rem);
+    line-height: 1.2;
     color: #1a1a1a;
     text-align: center;
 }
@@ -1545,7 +1557,8 @@ html { scroll-behavior: smooth; }
 
 .menu-page {
     --scale: 1.6;                          /* one number resizes the whole page */
-    font-size: calc(1rem * var(--scale));
+    --scale: 1.6;
+    font-size: max(8px, calc(var(--scale) * 0.9vw));   /* was calc(1rem * var(--scale)) */
     background: #f5f0e4;
     padding: 4vw 4vw 20vw;
 }
@@ -1653,16 +1666,17 @@ html { scroll-behavior: smooth; }
 
 .food-info h3 {
     margin: 0;
+    padding-top: 0.6em;
     font-family: 'Exo', sans-serif;
     font-weight: 700;
-    font-size: 1.05em;
+    font-size: 3.05em;
     line-height: 1.15;
 }
 
 .price {
     margin: 0;
     font-family: 'Exo', sans-serif;
-    font-size: 0.95em;
+    font-size: 1.95em;
     color: #891717;
 }
 
@@ -1672,8 +1686,8 @@ html { scroll-behavior: smooth; }
     justify-content: center;
     padding: 0;                /* removes the default button padding */
     line-height: 1;
-    width: 1.2em;
-    height: 1.2em;
+    width: 2.6em;
+    height: 2.6em;
     flex-shrink: 0;
     border: none;
     border-radius: 50%;
@@ -1685,6 +1699,8 @@ html { scroll-behavior: smooth; }
 
 /* ---------- floating basket button ---------- */
 .basket-btn {
+    border: none;
+    outline: none;
     position: fixed;
     bottom: 1.5rem;
     left: 50%;
@@ -1695,7 +1711,7 @@ html { scroll-behavior: smooth; }
     text-decoration: none;
     font-family: 'Exo', sans-serif;
     font-weight: 600;
-    font-size: clamp(1.6rem, 4vw, 2.4rem);   /* was 1.2rem */
+    font-size: clamp(1rem, 2vw, 2.4rem); 
     padding: 0.8em 2.2em;
     border-radius: 0.6em;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -1706,31 +1722,29 @@ html { scroll-behavior: smooth; }
     .menu-grid { grid-template-columns: repeat(2, 1fr); }   /* 2 per row keeps cards big; use 3 for smaller */
 }
 
-#contact_expanded {
-    background-color: #6b1420;
-    color: #f3efe3;
-}
+
 
 .header {
     display: flex;
+    flex-direction: row;               /* overrides the old "column" rules in the other sections */
     justify-content: space-between;
     align-items: center;
     flex-wrap: nowrap;
-    gap: 1.5rem;
-    padding: 15px 40px;
+    gap: 2vw;
+    padding: 1.1vw 3vw;
     background-color: #6b1420;
 }
 
 .header .logo-box {
     flex-shrink: 0;
     background-color: #f3efe3;
-    border-radius: 10px;
-    padding: 6px 14px;
+    border-radius: 0.8vw;
+    padding: 0.5vw 1vw;
 }
 
 .header .logo-img {
-    height: 50px;
-    width: auto;          /* cancels the hero logo's width: 95% */
+    height: 4.5vw;
+    width: auto;
     max-width: none;
     margin: 0;
     display: block;
@@ -1738,15 +1752,17 @@ html { scroll-behavior: smooth; }
 
 .header .nav {
     display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
     align-items: center;
-    gap: 25px;
+    gap: 2.2vw;
 }
 
 .header .nav-item {
     white-space: nowrap;
-    font-size: 13px;
+    font-size: max(6px, 0.95vw);
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     text-decoration: none;
     color: #f3efe3;
@@ -1754,15 +1770,15 @@ html { scroll-behavior: smooth; }
 
 .header .nav-item--wide {
     white-space: normal;
-    max-width: 90px;
+    max-width: 8.5vw;
     line-height: 1.2;
     text-align: center;
 }
 
 .header .contact-btn {
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-size: 13px;
+    font-size: max(6px, 0.95vw); 
+    padding: 0.6vw 1.5vw;
+    border-radius: 999px;
     background-color: #f3efe3;
     color: #6b1420 !important;
 }
@@ -1914,4 +1930,49 @@ body.cc-popup-lock { overflow: hidden !important; }
     max-width: 1300px;
     height: auto;          
     margin: 0 auto;
+}
+
+/* ---------- Expanded Menu Footer (Red BG + White Text) ---------- */
+.footer_expanded {
+    background-color: var(--maroon); /* or #891717 if you want a brighter red */
+    color: var(--cream-light);
+    text-align: center;
+    padding: 8vh 24px 14vh;          /* extra bottom padding so the floating basket button doesn't cover text */
+}
+
+.footer_expanded .footer-tag {
+    color: var(--cream-light);
+    font-style: italic;
+    font-size: 1.4rem;
+    margin-bottom: 1.5em;
+}
+
+.footer_expanded .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2em;
+    font-size: 1.2rem;
+    color: var(--cream-light);       /* overrides the earlier maroon text color */
+}
+
+.footer_expanded .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cream-light);
+}
+
+.footer_expanded .contact-list .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 50%;
+    background-color: var(--cream-light);
+    color: var(--maroon);
 }
