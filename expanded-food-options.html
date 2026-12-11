@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Exo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -26,6 +27,13 @@
         </header>
 
 <main class="menu-page">
+<form>
+<div class="search">
+    <span class="search-icon material-symbols-outlined">search</span>
+    <input id="foodSearch" class="search-input" type="search" autocomplete="off" placeholder="Search for food or drinks...">
+</div>
+<ul id="searchResults" hidden></ul>
+</form>
 
     <section class="menu-section" id="best-sellers"> <!-- section is used to 
         group different articles into different purposes or subjects, or to define the different 
@@ -43,10 +51,16 @@
                     </span>
                     <img src="Images/Banana Loaf.png" alt="Banana Loaf">
                 </div>
+            
                 <div class="food-info">
                     <div>
+
+                        <h3>Pork Adobo</h3>
+                        <p class="price" id="porkadobo-price">₱165</p>
+
                         <h3>Banana Loaf</h3>
                         <p class="price">₱130</p>
+
                     </div>
                     <div class="add-btn" aria-label="Add Banana Loaf">+</div>
                 </div>
@@ -138,7 +152,11 @@
 
             <article class="food-card">
                 <div class="food-img">
+
+                    <img src="images/Chicken Cordon Bleu.png" alt="Pork Adobo" href="#chicken-cordon-bleu">
+
                     <img src="Images/Chicken Cordon Bleu.png" alt="Chicken Cordon Bleu">
+
                 </div>
                 <div class="food-info">
                     <div>
@@ -496,6 +514,10 @@
 
 </main>
 
+
+<a href="basket.html" class="basket-btn">Check Basket</a>
+<script src="expanded-food-options.js"></script>
+
 <button type="button" class="basket-btn" id="ccOpenBasket">Check Basket <span id="ccBasketCount">0</span></button>
 
         <footer class="footer_expanded">
@@ -507,6 +529,7 @@
                 <li><span class="icon">&#9673;</span> click.click.photoboothcafe</li>
             </ul>
         </footer>
+
 </div>
 
 
