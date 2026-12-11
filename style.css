@@ -1710,3 +1710,134 @@ html { scroll-behavior: smooth; }
     height: auto;          
     margin: 0 auto;
 }
+.search {
+    Width: 600%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid #6c0000;
+    border-radius: 28px;
+    background: #f3efe3;
+    transition: background 0.25s;
+}
+
+.search:focus-within {
+    box-shadow: 0 0 0 1px #6c0000;
+}
+.search .search-input,
+.search .search-input:focus,
+.search .search-input:focus-visible{
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    outline: none !important;
+   border: none !important;
+   box-shadow: none !important;
+   font-size: 16px;
+    font-family: 'Exo', sans-serif;
+   color: #090907;
+   background: transparent;
+   
+   
+}
+
+.search-input::placeholder, .search-icon {
+    color:rgb(0, 0, 0)7 rgba(0. 0, 0, 0.25);
+}
+form .search {
+    display: flex !important;
+    align-items: center !important;
+    height: 80px !important;
+    padding: 0 20px !important;
+}
+
+form .search #foodSearch {
+    align-self: center !important;
+    position: static !important;
+    transform: none !important;
+    font-size: 30px !important;
+    height: 24px !important;
+    margin: 0 0 0 14px !important;
+    padding: 0 !important;
+    line-height: 34px !important;
+    text-align: left !important;
+}
+
+form .search .search-icon {
+    font-size: 36px;    /* icon size */
+}
+
+#searchResults {
+    list-style: none;
+    box-sizing: border-box;
+    width: 100%;
+    margin:  3px auto 0;
+    max-width: 800px;
+    max-height: 360px;
+    font-size: 30px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid #6c0000;
+    border-radius: 20px;
+    background: #fffaf0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Exo', sans-serif;
+    color: #5a0a17;
+   
+}
+
+#searchResults li {
+    margin: 0;
+    padding: 0;
+}
+
+/* "No results found" */
+#searchResults li:not(:has(button)) {
+    padding: 10px 16px;
+}
+
+#searchResults button {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    font-family: 'Exo', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #5a0a17;
+    text-align: left;
+    cursor: pointer;
+}
+
+#searchResults button:hover,
+#searchResults button:focus-visible {
+    background: #6c1320;
+    color: #fff;
+}
+
+form #searchResults button,
+form #searchResults li {
+    font-size: 30px !important;
+}
+
+form #searchResults {
+    max-height: 360px;
+}
+
+main.menu-page form {
+    position: relative;
+    z-index: 9999;
+}
+
+main.menu-page form #searchResults {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fffaf0;
+    background: rgba(255, 250, 240, 0.5) !important;
+    backdrop-filter: blur(3px);
+}
