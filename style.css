@@ -2378,7 +2378,7 @@ main.menu-page form #searchResults {
         scroll-padding-left: 0;
     }
     .food-card {
-        flex: 0 0 86%;
+        flex: 0 0 min(86%, 300px);
         width: auto;
         height: auto;
         padding: 8px;
@@ -2398,9 +2398,17 @@ main.menu-page form #searchResults {
         font-size: 1rem;
     }
     .badge {
+        position: relative;
+        z-index: 1;
+        align-items: center;
+        gap: 0.3em;
         height: auto;
-        padding: 0 0.5em 1.1em;
-        font-size: 0.7rem;
+        margin: 6px;
+        padding: 0.3em 0.8em 0.3em 0.6em;
+        font-size: 0.75rem;
+        line-height: 1;
     }
+
+    .badge p { margin: 0; }
 }
 
