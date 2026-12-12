@@ -136,3 +136,31 @@ foodSearch.form.addEventListener('submit', e => e.preventDefault());
   // open on Best Sellers; honour links such as expanded-food-options.html#pastries
   select(location.hash.slice(1), false);
 })();
+
+// Get the contact form from the HTML.
+document.getElementById("contact-form").addEventListener("submit", function (event) {
+
+    // Prevent the form from submitting normally.
+    event.preventDefault();
+
+    // Get the user's input and remove extra spaces.
+    // Use default values if the optional fields are empty.
+    const name = document.getElementById("name").value.trim() || "Not provided";
+    const notes = document.getElementById("notes").value.trim();
+    const suggestions = document.getElementById("suggestions").value.trim() || "None";
+
+    // Set the email's subject.
+    const subject = "Click Click Café - Website Message";
+
+    // Combine the form inputs into one formatted email message.
+    const body = "Name: " + name +
+        "\n\nNotes:\n" + notes +
+        "\n\nSuggestions:\n" + suggestions;
+
+    // Open the user's email application with the recipient,
+    // subject, and message already filled in.
+    window.location.href =
+        "mailto:click.clickcafe.photoboothcafe@gmail.com?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+});

@@ -3,6 +3,7 @@
 <head>
     <title>Contact Us | Click Click Photobooth Cafe</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <div class="page">
@@ -107,7 +108,6 @@
                 </section>
             </div>
 
-
             <footer class="footer-card">
                 <p class="footer-tag">✦ Lights, Camera... Click, Click! ✦</p>
                     <ul class="contact-list">
@@ -119,17 +119,5 @@
             </footer>
         </div>
     </div>
-
-    <script>
-        document.getElementById("contact-form").addEventListener("submit", function (event) {
-            event.preventDefault();
-            const name = document.getElementById("name").value.trim() || "Not provided";
-            const notes = document.getElementById("notes").value.trim();
-            const suggestions = document.getElementById("suggestions").value.trim() || "None";
-            const subject = "Click Click Café - Website Message";
-            const body = "Name: " + name + "\n\nNotes:\n" + notes + "\n\nSuggestions:\n" + suggestions;
-            window.location.href = "mailto:click.clickcafe.photoboothcafe@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        });
-    </script>
 </body>
 </html>
