@@ -48,3 +48,72 @@ function showList(names) {
 
 foodSearch.addEventListener('input', () => showList(filterMenu(foodSearch.value)));
 foodSearch.form.addEventListener('submit', e => e.preventDefault());
+
+/* ---------- Category sidebar (added) ----------
+   Shows one category at a time. Reuses the existing #foodSearch box: while the user is
+   searching, the category filter steps aside so results come from the whole menu. */
+(() => {
+  const menu = document.querySelector('.menu-page');
+  const sidebar = document.querySelector('.menu-sidebar');
+  if (!menu || !sidebar) return;
+
+  const DEFAULT = 'best-sellers';
+  const VEG = '.food-card[data-dietary="vegetarian"]';
+  const links = [...sidebar.querySelectorAll('a[data-category]')];
+  const sections = [...menu.querySelectorAll('.menu-section')];
+  const valid = id => links.some(a => a.dataset.category === id);
+  const searching = () => !!foodSearch.value.trim();
+  let current = DEFAULT;
+
+  function render() {
+    const veg = current === 'vegetarian';
+    const free = searching();            // search shows matches from every category
+
+    sections.forEach(section => {
+      const inView = veg
+        ? section.id !== 'best-sellers' && section.querySelector(VEG)   // Best Sellers repeats items listed elsewhere
+        : section.id === current;
+      section.classList.toggle('is-category-hidden', !free && !inView);
+      section.querySelectorAll('.food-card').forEach(card =>
+        card.classList.toggle('is-category-hidden', !free && veg && !card.matches(VEG)));
+    });
+
+    links.forEach(a => {
+      const on = a.dataset.category === current;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  function select(id, scroll) {
+    current = valid(id) ? id : DEFAULT;
+    render();
+    menu.querySelectorAll('.menu-grid').forEach(grid => { grid.scrollLeft = 0; });
+
+    const active = sidebar.querySelector('.is-active');       // keep the pill visible in the mobile row
+    const list = sidebar.querySelector('.menu-sidebar__list');
+    if (active && list.scrollWidth > list.clientWidth) {
+      list.scrollTo({ left: active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
+    }
+    if (scroll) {
+      const first = sections.find(s => !s.classList.contains('is-category-hidden'));
+      if (first && first.getBoundingClientRect().top < 0) first.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  sidebar.addEventListener('click', e => {
+    const link = e.target.closest('a[data-category]');
+    if (!link) return;
+    e.preventDefault();
+    if (foodSearch.value) {              // picking a category ends the current search (existing handlers do the reset)
+      foodSearch.value = '';
+      foodSearch.dispatchEvent(new Event('input'));
+    }
+    select(link.dataset.category, true);
+  });
+
+  foodSearch.addEventListener('input', render);   // runs after the existing search listener
+
+  // open on Best Sellers; honour links such as expanded-food-options.html#pastries
+  select(location.hash.slice(1), false);
+})();
