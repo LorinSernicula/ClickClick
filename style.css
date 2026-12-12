@@ -17,6 +17,7 @@
     --canvas: #e9e4d8;
     --white: #ffffff;
     --ink: #2b1710;
+    --nav-gap: 20px;
 }
 
 :root { --u: min(0.168vw, 0.134vh); }
@@ -2324,9 +2325,9 @@ main.menu-page form #searchResults {
 
     /* sidebar: same sticky card, just smaller */
     .menu-page > .menu-sidebar {
-        top: 8px;
-        max-height: calc(100vh - 16px);
-        max-height: calc(100dvh - 16px);
+        top: calc(var(--header-h, 120px) + var(--nav-gap));
+        max-height: calc(100vh - var(--header-h, 120px) - var(--nav-gap) * 2);
+        max-height: calc(100dvh - var(--header-h, 120px) - var(--nav-gap) * 2);
         padding: 10px 6px;
         border-radius: 14px;
         font-size: 12px;
@@ -2361,12 +2362,11 @@ main.menu-page form #searchResults {
         padding: 0;
         margin-bottom: 32px;
         overflow: visible;
-        scroll-margin-top: calc(var(--header-h, 90px) + 12px);
+        scroll-margin-top: calc(var(--header-h, 120px) + var(--nav-gap));
     }
     .menu-section h2 {
         font-size: clamp(1.5rem, 6.5vw, 2.2rem);
         margin: 14px 0 8px;
-        top: calc(var(--header-h, 90px) + 12px);
     }
 
     /* swipeable carousel, sized for the narrow column */
