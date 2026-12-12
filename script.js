@@ -74,79 +74,100 @@
     if (foodSearch.form) {
         foodSearch.form.addEventListener('submit', e => e.preventDefault());
     }
+})();
 
     // Category sidebar
-    (() => {
-        const menu = document.querySelector('.menu-page');
-        const sidebar = document.querySelector('.menu-sidebar');
-        if (!menu || !sidebar) return;
+// Category sidebar: clicking scrolls to the section, scrolling highlights the link
+(() => {
+    const menu = document.querySelector('.menu-page');
+    const sidebar = document.querySelector('.menu-sidebar');
+    const header = document.querySelector('.header');
+    const foodSearch = document.getElementById('foodSearch');
+    if (!menu || !sidebar) return;
 
-        const DEFAULT = 'best-sellers';
-        const VEG = '.food-card[data-dietary="vegetarian"]';
-        const links = [...sidebar.querySelectorAll('a[data-category]')];
-        const sections = [...menu.querySelectorAll('.menu-section')];
-        const valid = id => links.some(a => a.dataset.category === id);
-        const searching = () => !!foodSearch.value.trim();
-        let current = DEFAULT;
+    const items = [...sidebar.querySelectorAll('a[data-category]')]
+        .map(link => ({ link, section: document.getElementById(link.dataset.category) }))
+        .filter(item => item.section);
 
-        function render() {
-            const veg = current === 'vegetarian';
-            const free = searching();
+    const isVisible = item => item.section.offsetParent !== null; // false if hidden by search
+    const headerHeight = () => (header ? header.offsetHeight : 0);
 
-            sections.forEach(section => {
-                const inView = veg
-                    ? section.id !== 'best-sellers' && section.querySelector(VEG)
-                    : section.id === current;
-                section.classList.toggle('is-category-hidden', !free && !inView);
-                section.querySelectorAll('.food-card').forEach(card =>
-                    card.classList.toggle('is-category-hidden', !free && veg && !card.matches(VEG)));
-            });
+    // lets the CSS keep the sidebar and scroll position clear of the sticky header
+    function setHeaderVar() {
+        document.documentElement.style.setProperty('--header-h', headerHeight() + 'px');
+    }
 
-            links.forEach(a => {
-                const on = a.dataset.category === current;
-                a.classList.toggle('is-active', on);
-                if (on) a.setAttribute('aria-current', 'true');
-                else a.removeAttribute('aria-current');
-            });
-        }
-
-        function select(id, scroll) {
-            current = valid(id) ? id : DEFAULT;
-            render();
-            menu.querySelectorAll('.menu-grid').forEach(grid => {
-                grid.scrollLeft = 0;
-            });
-
-            const active = sidebar.querySelector('.is-active');
-            const list = sidebar.querySelector('.menu-sidebar__list');
-            if (active && list && list.scrollWidth > list.clientWidth) {
-                list.scrollTo({
-                    left: active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2,
-                    behavior: 'smooth'
-                });
-            }
-            if (scroll) {
-                const first = sections.find(s => !s.classList.contains('is-category-hidden'));
-                if (first && first.getBoundingClientRect().top < 0) {
-                    first.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
-        }
-
-        sidebar.addEventListener('click', e => {
-            const link = e.target.closest('a[data-category]');
-            if (!link) return;
-            e.preventDefault();
-            if (foodSearch.value) {
-                foodSearch.value = '';
-                foodSearch.dispatchEvent(new Event('input'));
-            }
-            select(link.dataset.category, true);
+    function setActive(link) {
+        items.forEach(item => {
+            const on = item.link === link;
+            item.link.classList.toggle('is-active', on);
+            if (on) item.link.setAttribute('aria-current', 'true');
+            else item.link.removeAttribute('aria-current');
         });
+    }
 
-        foodSearch.addEventListener('input', render);
-        select(location.hash.slice(1), false);
-    })();
+    // highlight the section currently near the top of the screen
+    let lockUntil = 0; // pause while a click-triggered smooth scroll is running
+    function updateFromScroll() {
+        if (Date.now() < lockUntil) return;
+        const visible = items.filter(isVisible);
+        if (!visible.length) return;
+
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        if (atBottom) {
+            setActive(visible[visible.length - 1].link);
+            return;
+        }
+
+        const line = headerHeight() + window.innerHeight * 0.25;
+        let current = visible[0];
+        visible.forEach(item => {
+            if (item.section.getBoundingClientRect().top <= line) current = item;
+        });
+        setActive(current.link);
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            updateFromScroll();
+            ticking = false;
+        });
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        setHeaderVar();
+        updateFromScroll();
+    });
+
+    sidebar.addEventListener('click', e => {
+        const link = e.target.closest('a[data-category]');
+        const item = link && items.find(i => i.link === link);
+        if (!item) return;
+        e.preventDefault();
+
+        // clear any search first so the target section is on the page
+        if (foodSearch && foodSearch.value) {
+            foodSearch.value = '';
+            foodSearch.dispatchEvent(new Event('input'));
+        }
+
+        setActive(link);
+        lockUntil = Date.now() + 900;
+        item.section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + link.dataset.category);
+    });
+
+    setHeaderVar();
+    const start = items.find(i => i.section.id === location.hash.slice(1));
+    if (start) {
+        setActive(start.link);
+        start.section.scrollIntoView();
+    } else {
+        updateFromScroll();
+    }
 })();
 
 // Product customization and basket popups

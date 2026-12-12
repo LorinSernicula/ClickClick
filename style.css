@@ -2217,7 +2217,7 @@ main.menu-page form #searchResults {
    MENU CATEGORY SIDEBAR — desktop layout + mobile layout
    ===================================================================== */
 .is-category-hidden {
-    display: block !important;
+    display: none !important;
 }
 
 /* ---------- DESKTOP: sidebar column + content column ---------- */
@@ -2361,11 +2361,12 @@ main.menu-page form #searchResults {
         padding: 0;
         margin-bottom: 32px;
         overflow: visible;
-        scroll-margin-top: 12px;
+        scroll-margin-top: calc(var(--header-h, 90px) + 12px);
     }
     .menu-section h2 {
         font-size: clamp(1.5rem, 6.5vw, 2.2rem);
         margin: 14px 0 8px;
+        top: calc(var(--header-h, 90px) + 12px);
     }
 
     /* swipeable carousel, sized for the narrow column */
