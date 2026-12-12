@@ -627,6 +627,21 @@ body {
   overflow: hidden;
 }
 
+.hero {
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(10, 5, 3, 0.75) 0%,
+      rgba(255, 150, 60, 0.15) 45%,
+      rgba(10, 5, 3, 0.35) 60%,
+      rgba(10, 5, 3, 0.8) 100%),
+    url('Images/about_us_2.jpg');
+  background-size: cover;
+  background-position: center 70%;
+  padding: 110px 20px;
+  text-align: center;
+}
+
 .hero-overlay {
   max-width: 750px;
   margin: 0 auto;
@@ -665,6 +680,7 @@ body {
 .tilt-btn:hover {
   transform: rotate(-4deg) scale(1.1);
 }
+
 
 
 .content-card {
