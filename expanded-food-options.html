@@ -26,6 +26,23 @@
         </header>
 
 <main class="menu-page">
+
+<!-- Category sidebar: links point to the existing section ids; expanded-food-options.js shows one category at a time -->
+<aside class="menu-sidebar" aria-label="Menu categories">
+    <h2 class="menu-sidebar__title">Categories</h2>
+    <ul class="menu-sidebar__list">
+            <li><a href="#best-sellers" data-category="best-sellers" class="is-active" aria-current="true">Best Sellers</a></li>
+            <li><a href="#pasta-and-noodles" data-category="pasta-and-noodles">Pasta and Noodles</a></li>
+            <li><a href="#bowl-meals" data-category="bowl-meals">Bowl Meals</a></li>
+            <li><a href="#coffee" data-category="coffee">Hot Coffee</a></li>
+            <li><a href="#non-coffee" data-category="non-coffee">Non Coffee</a></li>
+            <li><a href="#click-signatures" data-category="click-signatures">Click Signatures</a></li>
+            <li><a href="#classic-coffees" data-category="classic-coffees">Classic Coffees</a></li>
+            <li><a href="#pastries" data-category="pastries">Pastries</a></li>
+            <li><a href="#vegetarian" data-category="vegetarian">Vegetarian</a></li>
+    </ul>
+</aside>
+
 <form>
 <div class="search">
     <span class="search-icon material-symbols-outlined">search</span>
@@ -39,7 +56,7 @@
         section of a single article -->
         <h2>Best Sellers</h2>
         <div class="menu-grid">
-            <article class="food-card"> <!-- article is used for containing related
+            <article class="food-card" data-dietary="vegetarian"> <!-- article is used for containing related
                 individual standalone pieces of content-->
                 <div class="food-img">
                     <span class="badge">
@@ -61,7 +78,7 @@
                 </div>
             </article>
 
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <span class="badge">
                         <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -194,7 +211,7 @@
     <section class="menu-section" id="coffee">
         <h2>Hot Coffee</h2>
         <div class="menu-grid">
-            <article class="food-card"> 
+            <article class="food-card" data-dietary="vegetarian"> 
                 <div class="food-img">
                     <img src="Images/Hot Honey Cinnamon.png" alt="Hot Honey Cinnamon">
                 </div>
@@ -207,7 +224,7 @@
                 </div>
             </article>
 
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Hot Mocha.png" alt="Hot Mocha">
                 </div>
@@ -224,7 +241,7 @@
     <section class="menu-section" id="non-coffee">
         <h2>Non-Coffee</h2>
         <div class="menu-grid">
-            <article class="food-card"> 
+            <article class="food-card" data-dietary="vegetarian"> 
                 <div class="food-img">
                     <img src="Images/Matcha Latte.png" alt="Matcha Latte">
                 </div>
@@ -237,7 +254,7 @@
                 </div>
             </article>
 
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Sea Salt Matcha.png" alt="Sea Salt Matcha">
                 </div>
@@ -250,7 +267,7 @@
                 </div>
             </article>
 
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Ube Milk.png" alt="Ube Milk">
                 </div>
@@ -267,7 +284,7 @@
     <section class="menu-section" id="click-signatures">
         <h2>Click Signatures</h2>
         <div class="menu-grid">
-            <article class="food-card"> 
+            <article class="food-card" data-dietary="vegetarian"> 
                 <div class="food-img">
                     <img src="Images/Cinnamon Honey Oat Latte.png" alt="Cinnamon Honey Oat Latte">
                 </div>
@@ -280,7 +297,7 @@
                 </div>
             </article>
 
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Biscoff Delight.png" alt="Biscoff Biscoff Delight">
                 </div>
@@ -293,7 +310,7 @@
                 </div>
             </article>
 
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Oreo Latte.png" alt="Oreo Latte">
                 </div>
@@ -310,7 +327,7 @@
     <section class="menu-section" id="classic-coffees">
         <h2>Classic Coffees</h2>
         <div class="menu-grid">
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Iced Caramel Macchiato.png" alt="Iced Caramel Macchiato">
                 </div>
@@ -323,7 +340,7 @@
                 </div>
             </article>
             
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Iced Spanish Latte.png" alt="Iced Spanish Latte">
                 </div>
@@ -336,7 +353,7 @@
                 </div>
             </article>
             
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Iced Latte.png" alt="Iced Latte">
                 </div>
@@ -349,7 +366,7 @@
                 </div>
             </article>
             
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Iced Americano.png" alt="Iced Americano">
                 </div>
@@ -366,7 +383,7 @@
     <section class="menu-section" id="pastries">
         <h2>Pastries</h2>
         <div class="menu-grid">
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Red Velvet Cookie.png" alt="Red Velvet Cookie">
                 </div>
@@ -379,7 +396,7 @@
                 </div>
             </article>
             
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Choco Oat Cookie.png" alt="Choco Oat Cookie">
                 </div>
@@ -392,7 +409,7 @@
                 </div>
             </article>
             
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Chocolate Cookie.png" alt="Chocolate Cookie">
                 </div>
@@ -405,7 +422,7 @@
                 </div>
             </article>
             
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Matcha Cookie.png" alt="Matcha Cookie">
                 </div>
@@ -418,7 +435,7 @@
                 </div>
             </article>
 
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Nutella Chewy Choco.png" alt="Nutella Chewy Choco">
                 </div>
@@ -431,7 +448,7 @@
                 </div>
             </article>
     
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Biscoff Chewy Choco.png" alt="Biscoff Chewy Choco">
                 </div>
@@ -443,7 +460,7 @@
                     <button class="add-btn" aria-label="Add Biscoff Chewy Choco">+</button>
                 </div>
             </article>
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Dubai Chewy Choco.png" alt="Dubai Chewy Choco">
                 </div>
@@ -455,7 +472,7 @@
                     <button class="add-btn" aria-label="Add Dubai Chewy Choco">+</button>
                 </div>
             </article>
-                <article class="food-card">
+                <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Brownie Smores.png" alt="Brownie Smores">
                 </div>
@@ -467,7 +484,7 @@
                     <button class="add-btn" aria-label="Add Brownie Smores">+</button>
                 </div>
             </article>
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Banana Loaf.png" alt="Banana Loaf">
                 </div>
@@ -480,7 +497,7 @@
                 </div>
             </article>
     
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Choco Revel Bar.png" alt="Choco Revel Bar">
                 </div>
@@ -493,7 +510,7 @@
                 </div>
             </article>
     
-            <article class="food-card">
+            <article class="food-card" data-dietary="vegetarian">
                 <div class="food-img">
                     <img src="Images/Burnt Basque Cheesecake.png" alt="Burnt Basque Cheesecake">
                 </div>
