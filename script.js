@@ -1,3 +1,55 @@
+// vinyl modal for small screens
+(() => {
+    const grid = document.getElementById('vinyl-grid');
+    if (!grid) return;
+
+    // same condition as the CSS above
+    const touchMode = window.matchMedia('(max-width: 600px), (hover: none)');
+
+    const modal = document.createElement('div');
+    modal.className = 'vinyl-modal';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.innerHTML =
+        '<div class="vinyl-modal__card" role="dialog" aria-modal="true">' +
+            '<button type="button" class="vinyl-modal__close" aria-label="Close">×</button>' +
+            '<img class="vinyl-modal__img" src="" alt="">' +
+            '<div class="vinyl-modal__text"></div>' +
+        '</div>';
+    document.body.appendChild(modal);
+
+    const card  = modal.querySelector('.vinyl-modal__card');
+    const img   = modal.querySelector('.vinyl-modal__img');
+    const text  = modal.querySelector('.vinyl-modal__text');
+
+    function open(vinyl) {
+        const cover = vinyl.querySelector('.vinyl-card img');
+        const info  = vinyl.querySelector('.vinyl-info');
+        if (!cover || !info) return;
+        img.src = cover.src;
+        img.alt = cover.alt;
+        text.innerHTML = info.innerHTML;
+        card.scrollTop = 0;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('vinyl-lock');
+    }
+    function close() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('vinyl-lock');
+    }
+
+    grid.addEventListener('click', e => {
+        if (!touchMode.matches) return;          // desktop keeps the hover effect
+        const vinyl = e.target.closest('.vinyl');
+        if (vinyl) open(vinyl);
+    });
+    modal.addEventListener('click', e => {
+        if (e.target === modal || e.target.closest('.vinyl-modal__close')) close();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    touchMode.addEventListener('change', close);
+})();
 
 const searchResults = document.getElementById('searchResults');
 const foodSearch = document.getElementById('foodSearch');
