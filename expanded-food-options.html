@@ -840,19 +840,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Automatically highlight the active category as you scroll
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                setActiveLink(entry.target.id);
-            }
-        });
-    }, {
-        rootMargin: '-20% 0px -65% 0px',
-        threshold: 0
-    });
-
-    sections.forEach(section => observer.observe(section));
 });
 
 
