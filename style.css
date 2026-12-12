@@ -470,11 +470,11 @@ footer {
     .menu-section {
     position: relative;
     overflow: hidden;
-    padding: 18vh 6% 20vh; /* Increased top and bottom padding */
-    min-height: 80vh; /* Forces each section to span most of the screen height */
+    padding: 18vh 6% 20vh;
+    min-height: 80vh;
     display: flex;
-    align-items: center; /* Keeps the content perfectly centered vertically */
-    }
+    align-items: center;
+}
 
     .menu-section-inner {
         position: relative;
@@ -2148,15 +2148,19 @@ main.menu-page form #searchResults {
     color: #f8f1e5;
 }
 
-/*
-   MENU CATEGORY SIDEBAR — Sticky Sidebar on ALL Screen Sizes + Full Scroll
-*/
+/* =====================================================================
+   MENU CATEGORY SIDEBAR — desktop layout + mobile layout
+   ===================================================================== */
+.is-category-hidden {
+    display: block !important;
+}
 
+/* ---------- DESKTOP: sidebar column + content column ---------- */
 .menu-page {
-    display: grid !important;
-    grid-template-columns: clamp(135px, 24vw, 250px) minmax(0, 1fr) !important;
-    column-gap: clamp(14px, 3vw, 36px) !important;
-    align-items: start !important;
+    display: grid;
+    grid-template-columns: clamp(120px, 24vw, 240px) minmax(0, 1fr);
+    column-gap: clamp(12px, 3vw, 36px);
+    align-items: start;
 }
 
 .menu-page > .menu-sidebar {
@@ -2220,45 +2224,89 @@ main.menu-page form #searchResults {
     color: #f8f1e5;
 }
 
-/* Fix search bar width so it never overflows on mobile */
 .menu-page .search {
     width: 100% !important;
     max-width: 800px;
     box-sizing: border-box;
 }
 
+/* ---------- PHONE / SMALL TABLET ---------- */
 @media (max-width: 799px) {
-    form .search {
-        height: 48px !important;
-        padding: 0 14px !important;
+    .menu-page {
+        display: block;
+        padding: 16px 16px 110px;
+        font-size: 16px;
     }
 
-    form .search .search-icon {
-        font-size: 22px !important;
+    /* sidebar -> sticky row of pills */
+    .menu-page > .menu-sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        max-height: none;
+        margin: 0 -16px 16px;
+        padding: 10px 16px;
+        border-radius: 0;
+        background: #f7f3e6;            /* solid, so cards don't show through */
+        overflow-x: auto;
+        overflow-y: hidden;
+        font-size: 14px;
+    }
+    .menu-sidebar__title { display: none; }
+    .menu-sidebar__list {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+    }
+    .menu-sidebar__list a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 0.5em 1em;
+        border-radius: 999px;
+        background: rgba(106, 13, 32, 0.08);
     }
 
+    /* search */
+    form .search { height: 48px !important; padding: 0 14px !important; }
+    form .search .search-icon { font-size: 22px !important; }
     form .search #foodSearch {
         font-size: 14px !important;
         line-height: 24px !important;
         margin-left: 8px !important;
     }
+    form #searchResults button,
+    form #searchResults li { font-size: 16px !important; }
 
+    /* sections */
+    .menu-section {
+        display: block;
+        min-height: 0;
+        padding: 0;
+        margin-bottom: 40px;
+        overflow: visible;
+        scroll-margin-top: 70px;
+    }
     .menu-section h2 {
-        font-size: clamp(1.8rem, 6vw, 3rem);
+        font-size: clamp(1.8rem, 8vw, 2.6rem);
+        margin: 0 0 12px;
     }
 
+    /* cards in a single column */
+    .menu-grid {
+        display: flex;
+        gap: 14px;
+        padding: 0 0 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
     .food-card {
-        width: 82%;
+        flex: 0 0 78%;
+        width: auto;
         height: auto;
         display: flex;
         flex-direction: column;
     }
-
-    .food-info h3 {
-        font-size: 1.35rem;
-    }
-
-    .price {
-        font-size: 1.05rem;
-    }
+    .food-info h3 { font-size: 1.35rem; }
+    .price { font-size: 1.05rem; }
 }
+ 
