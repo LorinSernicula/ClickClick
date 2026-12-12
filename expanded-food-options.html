@@ -18,7 +18,7 @@
                 <img src="Images/logo.png" alt="Click Click Photobooth Cafe logo" class="logo-img">
             </div>
             <nav class="nav">
-                <a href="index.html" class="nav-item">Home</a>
+                <a href="main.html" class="nav-item">Home</a>
                 <a href="gallery.html" class="nav-item">Gallery</a>
                 <a href="about-us.html" class="nav-item">About Us</a>
                 <a href="contact-us.html" class="nav-item contact-btn tilt-btn">Contact Us</a>
@@ -39,7 +39,6 @@
             <li><a href="#click-signatures" data-category="click-signatures">Click Signatures</a></li>
             <li><a href="#classic-coffees" data-category="classic-coffees">Classic Coffees</a></li>
             <li><a href="#pastries" data-category="pastries">Pastries</a></li>
-            <li><a href="#vegetarian" data-category="vegetarian">Vegetarian</a></li>
     </ul>
 </aside>
 
@@ -812,6 +811,49 @@
 
   saveCart();
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const sidebarLinks = document.querySelectorAll('.menu-sidebar__list a');
+    const sections = document.querySelectorAll('.menu-section');
+
+    function setActiveLink(id) {
+        sidebarLinks.forEach(link => {
+            const isMatch = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('is-active', isMatch);
+            if (isMatch) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        });
+    }
+
+    // Smooth scroll when clicking a category
+    sidebarLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('href').replace('#', '');
+            const targetSection = document.getElementById(targetId);
+
+            if (targetSection) {
+                e.preventDefault();
+                setActiveLink(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.replaceState(null, '', `#${targetId}`);
+            }
+        });
+    });
+
+    // Automatically highlight the active category as you scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+            }
+        });
+    }, {
+        rootMargin: '-20% 0px -65% 0px',
+        threshold: 0
+    });
+
+    sections.forEach(section => observer.observe(section));
+});
 </script>
 
 </body>
