@@ -2242,6 +2242,11 @@ main.menu-page form #searchResults {
     max-height: calc(100vh - var(--header-h, 90px) - 24px);
 }
 
+.page,
+#page-wrapper {
+    overflow: clip;
+}
+
 /* ---------- PHONE / SMALL TABLET ---------- */
 @media (max-width: 799px) {
     .menu-page {
