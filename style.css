@@ -2098,3 +2098,107 @@ main.menu-page form #searchResults {
     background-color: var(--cream-light);
     color: var(--maroon);
 }
+
+
+/* =====================================================================
+   MENU CATEGORY SIDEBAR (added). Nothing above this line was edited.
+   Desktop: sticky column left of the menu.  Tablet/mobile: scrollable pill row.
+   ===================================================================== */
+
+.is-category-hidden { display: none !important; }      /* set by expanded-food-options.js */
+
+.menu-sidebar {
+    font-family: 'Exo', sans-serif;
+    font-size: max(14px, 1em);                          /* .menu-page text is scaled with the viewport */
+    color: #5a0817;
+}
+
+.menu-sidebar__title {
+    margin: 0 0 0.6em;
+    font-family: 'Caprasimo', serif;
+    font-weight: 400;
+    font-size: 1.6em;
+    color: #5a0817;
+}
+
+.menu-sidebar__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-sidebar__list a {
+    display: block;
+    padding: 0.7em 1em;
+    border-radius: 0.7em;
+    color: #5a0817;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-sidebar__list a:hover,
+.menu-sidebar__list a:focus-visible {
+    background: rgba(106, 13, 32, 0.1);
+    outline: none;
+}
+
+.menu-sidebar__list a.is-active,
+.menu-sidebar__list a.is-active:hover {
+    background: #6a0d20;
+    color: #f8f1e5;
+}
+
+/* mobile + tablet: a sticky, horizontally scrollable row above the menu */
+@media (max-width: 900px) {
+    .menu-sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 50;                                    /* above cards, below the search dropdown and popups */
+        margin: -4vw -4vw 1rem;                         /* run edge to edge inside .menu-page's padding */
+        padding: 0.6rem 4vw;
+        background: #f5f0e4;
+        border-bottom: 1px solid rgba(90, 8, 23, 0.15);
+    }
+
+    .menu-sidebar__title { display: none; }
+
+    .menu-sidebar__list {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .menu-sidebar__list::-webkit-scrollbar { display: none; }
+
+    .menu-sidebar__list a {
+        padding: 0.5em 1em;
+        border: 1.5px solid #6a0d20;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+}
+
+/* desktop: sidebar column beside the menu */
+@media (min-width: 901px) {
+    .menu-page {
+        display: grid;
+        grid-template-columns: minmax(10em, 14em) minmax(0, 1fr);
+        column-gap: 3vw;
+        align-items: start;
+    }
+
+    .menu-page > .menu-sidebar {
+        grid-column: 1;
+        grid-row: 1 / span 30;
+        position: sticky;
+        top: 1.5rem;
+        padding: 1.2em 1em;
+        border-radius: 1.2em;
+        background: #f7f3e6;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .menu-page > :not(.menu-sidebar) { grid-column: 2; }
+}
