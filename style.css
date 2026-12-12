@@ -257,7 +257,7 @@ h1, h2, h3, h4 {
 
 .cream-section {
     background-image: linear-gradient(rgba(106, 13, 32, 0.55), rgba(106, 13, 32, 0.55)),
-                       url('images/vinyl bg.png');
+                       url('Images/vinyl bg.png');
     background-size: cover;
     background-position: center;
     padding: 12vh 3% 14.5vh; 
@@ -569,7 +569,7 @@ body {
       rgba(255, 150, 60, 0.15) 45%,
       rgba(10, 5, 3, 0.35) 60%,
       rgba(10, 5, 3, 0.8) 100%),
-    url('images/about_us_1.jpg');
+    url('Images/about_us_1.jpg');
   background-size: cover;
   background-position: center 70%;
   padding: 110px 20px;
@@ -618,7 +618,7 @@ body {
 .content-frame {
   background-image:
     linear-gradient(rgba(107, 20, 32, 0.55), rgba(107, 20, 32, 0.55)),
-    url('images/about_us_1.jpg');
+    url('Images/about_us_1.jpg');
   background-repeat: repeat;
   background-size: auto, 400px auto;
   padding: 20px;
@@ -813,7 +813,7 @@ body {
 .contact-hero {
     background-image:
         linear-gradient(to bottom, rgba(10, 5, 3, 0.60) 0%, rgba(255, 150, 60, 0.10) 45%, rgba(10, 5, 3, 0.35) 60%, rgba(10, 5, 3, 0.8) 100%),
-        url('images/contact-us-1.png');
+        url('Images/contact-us-1.png');
     background-size: cover;
     background-position: center 80%;
     background-repeat: no-repeat;
@@ -848,7 +848,7 @@ body {
             rgba(107, 20, 32, 0.55),
             rgba(107, 20, 32, 0.55)
         ),
-        url('images/contact-us-2.png');
+        url('Images/contact-us-2.png');
 
     background-repeat: repeat;
     background-size: auto, 400px auto;
@@ -1183,7 +1183,7 @@ body {
             rgba(10, 5, 3, 0.35) 60%,
             rgba(10, 5, 3, 0.8) 100%
         ),
-        url('images/gallery-hero-bg.jpg');
+        url('Images/gallery-hero-bg.jpg');
     background-size: cover;
     background-position: center;
     padding: 110px 20px;
@@ -1223,7 +1223,7 @@ body {
 .content-frame {
     background-image:
         linear-gradient(rgba(107, 20, 32, 0.55), rgba(107, 20, 32, 0.55)),
-        url('images/gallery-hero-bg.jpg');
+        url('Images/gallery-hero-bg.jpg');
     background-repeat: repeat;
     background-size: auto, 400px auto;
     padding: 20px;
@@ -1327,7 +1327,7 @@ body {
     display: grid;
     place-items: center;
     min-height: 20vw;
-    background-image: url("images/bg-products.png");
+    background-image: url("Images/bg-products.png");
 }
 
 @supports (-webkit-text-stroke: 1px #F6F4E8) {
